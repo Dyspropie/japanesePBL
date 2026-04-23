@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>平安時代 — The Heian Period</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;700;900&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Noto+Sans+JP:wght@300;400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="noise"></div>
+    <div class="orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="orb o3"></div>
+    </div>
+
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+    <div id="progress"></div>
+    <button id="lang-btn" onclick="toggleLang()">🌸 日本語</button>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="hero">
+        <div class="slide s1 on"></div>
+        <div class="slide s2"></div>
+        <div class="slide s3"></div>
+        <div class="slide s4"></div>
+        <div class="slide s5"></div>
+        <div class="slide s6"></div>
+        <div class="slide s7"></div>
+        <div id="hero-content">
+            <div class="h-kanji">平安時代</div>
+            <div class="h-en"><span class="en">The Heian Period</span><span class="ja">古典日本文化の頂点</span></div>
+            <div class="h-years">794 CE &nbsp;&middot;&nbsp; 1185 CE</div>
+            <div class="h-line"></div>
+            <div class="h-tag"><span class="en">The Golden Age of Classical Japanese Culture</span><span
+                    class="ja">古典日本文化の黄金時代</span></div>
+        </div>
+        <div id="hero-dots">
+            <button class="dot on" onclick="goSlide(0)"></button>
+            <button class="dot" onclick="goSlide(1)"></button>
+            <button class="dot" onclick="goSlide(2)"></button>
+            <button class="dot" onclick="goSlide(3)"></button>
+            <button class="dot" onclick="goSlide(4)"></button>
+            <button class="dot" onclick="goSlide(5)"></button>
+            <button class="dot" onclick="goSlide(6)"></button>
+        </div>
+        <div id="scroll-arrow" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">
+            <div class="sa-txt"><span class="en">SCROLL</span><span class="ja">スクロール</span></div>
+            <div class="sa-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══ NAV ═══ -->
+    <nav id="mainnav">
+        <a href="#overview"><span class="en">Overview</span><span class="ja">概要</span></a>
+        <a href="#story"><span class="en">Story</span><span class="ja">歴史</span></a>
+        <a href="#timeline"><span class="en">Timeline</span><span class="ja">年表</span></a>
+        <a href="#gallery"><span class="en">Gallery</span><span class="ja">画廊</span></a>
+        <a href="#culture"><span class="en">Culture</span><span class="ja">文化</span></a>
+        <a href="#legacy"><span class="en">Legacy</span><span class="ja">遺産</span></a>
+    </nav>
+
+    <!-- ═══ OVERVIEW ═══ -->
+    <section id="overview">
+        <div class="si">
+            <p class="slbl"><span class="en">At a Glance</span><span class="ja">概観</span></p>
+            <h2 class="stitle"><span class="en">Japan's Greatest Cultural Era</span><span class="ja">日本最大の文化の時代</span>
+            </h2>
+            <p class="sjp">平安 — 平和と静けさ</p>
+            <span class="orn"></span>
+            <p style="max-width:680px;color:rgba(240,230,208,.68);line-height:1.92;font-size:.94rem;margin-bottom:48px">
+                <span class="en">The Heian period (794–1185 CE) was an era of unparalleled artistic flowering. While the
+                    Fujiwara clan wielded political power through regency, the imperial court in Heian-kyō cultivated
+                    the world's most refined civilisation — giving birth to the first novel, uniquely Japanese scripts,
+                    and an aesthetic philosophy that still defines Japan today.</span>
+                <span
+                    class="ja">平安時代（794〜1185年）は、比類なき芸術の開花をみた時代です。藤原氏が摂関政治で実権を握る一方、平安京の朝廷は世界最高の洗練された文明を育み、世界初の長編小説・日本独自の文字・今日の日本を形作る美の哲学を生み出しました。</span>
+            </p>
+            <div class="stat-grid reveal">
+                <div class="stile"><span class="st-icon">📅</span><span class="st-num" data-n="391">0</span><span
+                        class="st-lbl"><span class="en">Years of Peace</span><span class="ja">平和の年月</span></span><span
+                        class="st-desc"><span class="en">Longest peaceful imperial reign in Japanese history</span><span
+                            class="ja">日本史上最長の平和な朝廷統治</span></span></div>
+                <div class="stile"><span class="st-icon">📜</span><span class="st-num" data-n="1111">0</span><span
+                        class="st-lbl"><span class="en">Poems in Kokin Wakashū</span><span
+                            class="ja">古今和歌集の歌数</span></span><span class="st-desc"><span class="en">Japan's first
+                            imperial poetry anthology, 905 CE</span><span class="ja">905年編纂の日本初の勅撰和歌集</span></span>
+                </div>
+                <div class="stile"><span class="st-icon">👘</span><span class="st-num" data-n="12">0</span><span
+                        class="st-lbl"><span class="en">Robe Layers (Jūni-hitoe)</span><span
+                            class="ja">十二単の層数</span></span><span class="st-desc"><span class="en">Ceremonial court robe
+                            worn by noblewomen</span><span class="ja">貴族女性の礼装、重さ約20kg</span></span></div>
+                <div class="stile"><span class="st-icon">🏯</span><span class="st-num" data-n="1000">0</span><span
+                        class="st-lbl"><span class="en">Years Kyoto Was Capital</span><span
+                            class="ja">京都が都だった年数</span></span><span class="st-desc"><span class="en">After Emperor
+                            Kammu's move in 794 CE</span><span class="ja">794年の遷都以来、千年間の帝都</span></span></div>
+                <div class="stile"><span class="st-icon">📖</span><span class="st-num" data-n="54">0</span><span
+                        class="st-lbl"><span class="en">Chapters — Tale of Genji</span><span
+                            class="ja">源氏物語の帖数</span></span><span class="st-desc"><span class="en">World's first novel,
+                            Murasaki Shikibu c.1010 CE</span><span class="ja">世界初の長編小説、紫式部作 約1010年</span></span></div>
+                <div class="stile"><span class="st-icon">⛩️</span><span class="st-num" data-n="5000">0</span><span
+                        class="st-lbl"><span class="en">Heian Aristocrats</span><span
+                            class="ja">平安貴族の人数</span></span><span class="st-desc"><span class="en">In a population of
+                            five million people</span><span class="ja">500万人の人口のなかで</span></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ STORY — HORIZONTAL SCROLL ═══ -->
+    <section id="story" style="background:#070200;padding-bottom:0">
+        <div class="si" style="padding-bottom:0">
+            <p class="slbl"><span class="en">The Complete Story</span><span class="ja">詳細な歴史</span></p>
+            <h2 class="stitle"><span class="en">Six Chapters of the Heian Era</span><span class="ja">平安時代の六章</span></h2>
+            <p class="sjp">794年〜1185年</p>
+            <span class="orn"></span>
+            <p class="story-lede reveal">
+                <span class="en">Drag or scroll horizontally through the key chapters of the Heian period — from the
+                    founding of the capital to the fall of aristocratic rule.</span>
+                <span class="ja">ドラッグまたは横スクロールで平安時代の主要な章をご覧ください。</span>
+            </p>
+        </div>
+        <div class="hscroll-wrap" id="hWrap">
+            <div class="htrack">
+                <div class="hcard">
+                    <img class="hcard-img" src="https://images.pexels.com/photos/16226321/pexels-photo-16226321.jpeg"
+                        alt="Byodo-in Kyoto"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="hcard-body">
+                        <div class="hcard-yr">794 CE</div>
+                        <div class="hcard-ttl"><span class="en">The Move to Heian-kyō</span><span
+                                class="ja">平安京への遷都</span></div>
+                        <p class="hcard-txt"><span class="en">Emperor Kammu, troubled by Nara's powerful Buddhist
+                                monasteries, relocated the capital to Heian-kyō — present-day Kyoto — modelled on Tang
+                                China's Chang'an but grander in vision. This city became Japan's imperial seat for over
+                                a thousand years.</span><span
+                                class="ja">桓武天皇は奈良の仏教勢力の台頭を憂慮し、都を平安京（現在の京都）に移しました。唐の長安を範とするこの都は以後千年以上にわたって日本の帝都となりました。</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="hcard">
+                    <img class="hcard-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Japanese_crest_Sagari_Fuji.svg/960px-Japanese_crest_Sagari_Fuji.svg.png"
+                        alt="Fujiwara" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                    <div class="hcard-body">
+                        <div class="hcard-yr">858–1086 CE</div>
+                        <div class="hcard-ttl"><span class="en">The Fujiwara Regency</span><span
+                                class="ja">藤原摂関政治</span></div>
+                        <p class="hcard-txt"><span class="en">The Fujiwara clan seized power through strategic marriage
+                                — placing daughters in the imperial household so every emperor became a Fujiwara
+                                grandson. Michinaga governed at the peak, comparing himself to the full moon: "lacking
+                                nothing."</span><span class="ja">藤原氏は娘たちを皇室に嫁がせ実権を握りました。その頂点に立った藤原道長は「この世をば わが世とぞ思ふ 望月の
+                                欠けたることも なし」と詠みました。</span></p>
+                    </div>
+                </div>
+                <div class="hcard">
+                    <img class="hcard-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Murasaki_shikibu_diary.JPG/960px-Murasaki_shikibu_diary.JPG"
+                        alt="Murasaki" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="hcard-ph" style="display:none">
+                        <div class="hcard-ph-ico">📜</div>
+                        <div class="hcard-ph-txt">INSERT: Murasaki Shikibu portrait or manuscript</div>
+                    </div>
+                    <div class="hcard-body">
+                        <div class="hcard-yr">c.894 CE onwards</div>
+                        <div class="hcard-ttl"><span class="en">Birth of Japanese Literature</span><span
+                                class="ja">日本文学の誕生</span></div>
+                        <p class="hcard-txt"><span class="en">After missions to China were halted, Japan invented
+                                hiragana — primarily used by women — sparking the world's first novel: The Tale of Genji
+                                (c.1010). Sei Shōnagon's Pillow Book captured court life with unmatched wit.</span><span
+                                class="ja">遣唐使廃止後、日本は平仮名を生み出しました。紫式部の『源氏物語』（世界初の長編小説）と清少納言の『枕草子』が誕生しました。</span></p>
+                    </div>
+                </div>
+                <div class="hcard">
+                    <img class="hcard-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Genji_emaki_azumaya.jpg" alt="Yamato-e"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="hcard-ph" style="display:none">
+                        <div class="hcard-ph-ico">🖌️</div>
+                        <div class="hcard-ph-txt">INSERT: Yamato-e painting example</div>
+                    </div>
+                    <div class="hcard-body">
+                        <div class="hcard-yr">Late Heian</div>
+                        <div class="hcard-ttl"><span class="en">Yamato-e Painting</span><span class="ja">大和絵の隆盛</span>
+                        </div>
+                        <p class="hcard-txt"><span class="en">Free from Chinese convention, Japanese painters developed
+                                yamato-e — vivid colours, fluid compositions, court themes. The Genji Monogatari Emaki
+                                (c.1120) remains among Japan's most treasured National Treasures.</span><span
+                                class="ja">中国絵画から自立した大和絵は鮮やかな色彩と宮廷を主題とします。源氏物語絵巻はその最高傑作として今も国宝に指定されています。</span></p>
+                    </div>
+                </div>
+                <div class="hcard">
+                    <img class="hcard-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Kamakura_Budda_Daibutsu_front_1885.jpg"
+                        alt="Buddha" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                    <div class="hcard-body">
+                        <div class="hcard-yr">804–1185 CE</div>
+                        <div class="hcard-ttl"><span class="en">Buddhism &amp; the Arts</span><span
+                                class="ja">仏教と芸術</span>
+                        </div>
+                        <p class="hcard-txt"><span class="en">Monks Kūkai and Saichō brought esoteric Buddhism from
+                                China, inspiring religious art. The Byōdō-in Phoenix Hall (1052) — shown on the ¥10 coin
+                                — houses the golden Amida Buddha by master sculptor Jōchō.</span><span
+                                class="ja">空海と最澄が密教をもたらし宗教芸術が栄えました。平等院鳳凰堂（1052年）の定朝作・阿弥陀如来は浄土美術の最高傑作です。</span></p>
+                    </div>
+                </div>
+                <div class="hcard">
+                    <img class="hcard-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Battle-of-Yashima-Genpei-War-1185-Utagawa-Kunisada.png"
+                        alt="Genpei War"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="hcard-body">
+                        <div class="hcard-yr">1180–1185 CE</div>
+                        <div class="hcard-ttl"><span class="en">The Genpei War &amp; End</span><span
+                                class="ja">源平合戦と終焉</span></div>
+                        <p class="hcard-txt"><span class="en">Taira and Minamoto clans clashed in the devastating Genpei
+                                War. The 1185 naval Battle of Dan-no-ura ended aristocratic rule. Minamoto Yoritomo
+                                founded the Kamakura Shogunate — Japan's first military government.</span><span
+                                class="ja">平氏と源氏が激突。1185年の壇ノ浦で平氏が滅亡し、源頼朝が鎌倉幕府を開いて武家政治が始まりました。</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hscroll-hint"><span class="en">Drag to scroll through history</span><span
+                class="ja">ドラッグして歴史を探索</span></div>
+    </section>
+
+    <!-- ═══ QUOTE ═══ -->
+    <section id="quotesec">
+        <p class="q-txt"><span class="en">This world — I think of it as the full moon, lacking nothing at
+                all.</span><span class="ja">この世をば　わが世とぞ思ふ　望月の　欠けたることも　なしと思へば</span></p>
+        <p class="q-attr"><span class="en">— Fujiwara no Michinaga, c.1018 CE</span><span class="ja">—
+                藤原道長、寛仁2年（1018年）</span></p>
+    </section>
+
+    <!-- ═══ INTERACTIVE TIMELINE ═══ -->
+    <section id="timeline">
+        <div class="si">
+            <p class="slbl"><span class="en">Chronology</span><span class="ja">年代記</span></p>
+            <h2 class="stitle"><span class="en">Key Events — Click to Expand</span><span class="ja">主要な出来事 —
+                    クリックで詳細表示</span></h2>
+            <p class="sjp">794年〜1185年</p>
+            <span class="orn"></span>
+            <div class="tl-wrap reveal">
+                <div class="tl-spine"></div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">794 CE</span><span class="tl-ttl"><span class="en">Capital
+                                moves to Heian-kyō</span><span class="ja">平安京への遷都</span></span></div>
+                    <div class="tl-body"><span class="en">Emperor Kammu relocates to modern-day Kyoto to escape Nara's
+                            Buddhist political influence. The new city, modelled on Tang Chang'an, becomes Japan's
+                            imperial capital for over 1,000 years.</span><span
+                            class="ja">桓武天皇が奈良の仏教勢力を避けるため、現在の京都に遷都。唐の長安を模した新都は以後千年以上の帝都となります。</span></div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">804 CE</span><span class="tl-ttl"><span class="en">Kūkai
+                                &amp; Saichō travel to China</span><span class="ja">空海・最澄、唐へ渡航</span></span></div>
+                    <div class="tl-body"><span class="en">Two monks return from Tang China with esoteric Buddhist
+                            teachings. Kūkai founds the Shingon school on Mount Kōya; Saichō establishes Tendai on Mount
+                            Hiei. Their teachings inspire a golden age of Buddhist art and temple
+                            architecture.</span><span
+                            class="ja">空海が高野山に真言宗を、最澄が比叡山に天台宗を開きます。密教の教えは仏教芸術と寺院建築の黄金時代を生み出しました。</span></div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">858 CE</span><span class="tl-ttl"><span class="en">Fujiwara
+                                Regency begins</span><span class="ja">藤原摂関政治の開始</span></span></div>
+                    <div class="tl-body"><span class="en">Fujiwara no Yoshifusa becomes Japan's first non-imperial
+                            regent. The Fujiwara clan will dominate politics for two centuries, ruling from behind the
+                            throne through strategic marriage with the imperial family.</span><span
+                            class="ja">藤原良房が皇族以外では史上初の摂政に就任。以後2世紀にわたり藤原氏が婚姻政策を通じて朝廷を支配します。</span></div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">894 CE</span><span class="tl-ttl"><span class="en">Missions
+                                to China suspended</span><span class="ja">遣唐使の廃止</span></span></div>
+                    <div class="tl-body"><span class="en">Scholar Sugawara no Michizane advises the court to halt Tang
+                            missions. Freed from Chinese pressure, Japan develops hiragana, yamato-e painting, and a
+                            wholly original literary tradition — launching the age of kokufu bunka (national
+                            culture).</span><span
+                            class="ja">菅原道真の進言により遣唐使が廃止。中国文化の影響から解放され、仮名・大和絵・独自の文学が発展する国風文化の時代が始まります。</span></div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">995–1027 CE</span><span class="tl-ttl"><span
+                                class="en">Fujiwara Michinaga at the pinnacle</span><span
+                                class="ja">藤原道長の全盛期</span></span></div>
+                    <div class="tl-body"><span class="en">Michinaga governs at the height of Fujiwara power, marrying
+                            four daughters to emperors. His era is the cultural high-water mark of the entire Heian
+                            period — The Pillow Book and The Tale of Genji are both written during his
+                            reign.</span><span
+                            class="ja">道長が藤原氏の全盛期に政権を担い、4人の娘を天皇に嫁がせます。この時代は平安時代全体の文化的絶頂期で、枕草子・源氏物語がともに生まれました。</span>
+                    </div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">c.1010 CE</span><span class="tl-ttl"><span class="en">The
+                                Tale of Genji completed</span><span class="ja">源氏物語の完成</span></span></div>
+                    <div class="tl-body"><span class="en">Lady Murasaki Shikibu completes The Tale of Genji — widely
+                            considered the world's first novel. 54 chapters of courtly romance and political intrigue
+                            written in hiragana, offering an extraordinary window into Heian court life and the first
+                            sophisticated exploration of psychology in world literature.</span><span
+                            class="ja">紫式部が54帖の源氏物語を完成。世界初の長編小説とされ、平仮名で書かれた宮廷の恋愛・政治・心理の物語は、世界文学に類を見ない洗練さを持ちます。</span>
+                    </div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">1052 CE</span><span class="tl-ttl"><span
+                                class="en">Byōdō-in Phoenix Hall built</span><span class="ja">平等院鳳凰堂の建立</span></span>
+                    </div>
+                    <div class="tl-body"><span class="en">Fujiwara no Yorimichi builds the Phoenix Hall at Byōdō-in as a
+                            vision of Pure Land paradise. The golden Amida Buddha by sculptor Jōchō pioneered a new
+                            gentle, welcoming aesthetic. The building is depicted on every Japanese ¥10
+                            coin.</span><span
+                            class="ja">藤原頼通が浄土の理想像として平等院鳳凰堂を建立。定朝作の金色阿弥陀如来は穏やかな新様式の先駆けで、鳳凰堂は現在も10円硬貨に描かれています。</span>
+                    </div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+                <div class="tl-item" onclick="togTl(this)">
+                    <div class="tl-node"></div>
+                    <div class="tl-head"><span class="tl-yr">1185 CE</span><span class="tl-ttl"><span class="en">Battle
+                                of Dan-no-ura — End of Heian</span><span class="ja">壇ノ浦の戦い — 平安時代の終焉</span></span></div>
+                    <div class="tl-body"><span class="en">The naval Battle of Dan-no-ura seals the Minamoto clan's
+                            victory in the Genpei War. The Taira clan is annihilated; child Emperor Antoku drowns.
+                            Minamoto Yoritomo establishes the Kamakura Shogunate, ending 391 years of aristocratic rule
+                            forever.</span><span
+                            class="ja">壇ノ浦の海戦で源氏が勝利。平氏は滅亡し、幼帝安徳天皇は海中に沈みます。源頼朝が鎌倉幕府を開き、391年の貴族政治に永遠に幕が下りました。</span></div>
+                    <div class="tl-cue"><span class="en">▸ tap to read more</span><span class="ja">▸ タップで詳細を表示</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ GALLERY ═══ -->
+    <section id="gallery">
+        <div class="si" style="padding-bottom:24px">
+            <p class="slbl"><span class="en">Visual Gallery</span><span class="ja">視覚の画廊</span></p>
+            <h2 class="stitle"><span class="en">Paintings &amp; Places of the Heian Era</span><span
+                    class="ja">平安時代の絵画と場所</span></h2>
+            <p class="sjp">大和絵 · 建築 · 宮廷の情景</p>
+            <span class="orn"></span>
+            <p class="gal-intro"><span class="en">Click any image to enlarge. All images are public domain via Wikimedia
+                    Commons.</span><span class="ja">画像をクリックすると拡大表示されます。すべてウィキメディア・コモンズのパブリックドメイン画像。</span></p>
+        </div>
+        <div class="gal-grid" id="gal">
+            <div class="gcell" onclick="openLb(this)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Genji_emaki_azumaya.jpg" alt="Genji Emaki"
+                    data-cap="Genji Monogatari Emaki — Azumaya Chapter · 源氏物語絵巻 東屋 (c.1120 CE)"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <div class="goverlay">
+                    <div class="gcaption"><strong><span class="en">Genji Monogatari Emaki</span><span
+                                class="ja">源氏物語絵巻</span></strong><span class="en">12th century yamato-e · National
+                            Treasure</span><span class="ja">12世紀 大和絵 · 国宝</span></div>
+                </div>
+            </div>
+            <div class="gcell" onclick="openLb(this)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Byodo-in_Uji03bs2640.jpg" alt="Byodo-in"
+                    data-cap="Byōdō-in Phoenix Hall · 平等院鳳凰堂 (1052 CE) · Uji, Kyoto"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <div class="goverlay">
+                    <div class="gcaption"><strong><span class="en">Byōdō-in Phoenix Hall</span><span
+                                class="ja">平等院鳳凰堂</span></strong><span class="en">1052 CE · Uji, Kyoto</span><span
+                            class="ja">1052年 · 宇治、京都</span></div>
+                </div>
+            </div>
+            <div class="gcell" onclick="openLb(this)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Genji_emaki_01003_013.jpg/960px-Genji_emaki_01003_013.jpg"
+                    alt="Genji Minori" data-cap="Genji Emaki — Minori Chapter · 源氏物語絵巻 澪標"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <div class="goverlay">
+                    <div class="gcaption"><strong><span class="en">Genji Emaki — Minori</span><span class="ja">源氏物語絵巻
+                                澪標</span></strong><span class="en">Court scene, yamato-e</span><span class="ja">宮廷の場面 ·
+                            大和絵</span></div>
+                </div>
+            </div>
+            <div class="gcell" onclick="openLb(this)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Murasaki_shikibu_diary.JPG/960px-Murasaki_shikibu_diary.JPG"
+                    alt="Murasaki Diary" data-cap="Murasaki Shikibu Diary Emaki · 紫式部日記絵巻"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <div class="goverlay">
+                    <div class="gcaption"><strong><span class="en">Murasaki Shikibu Diary</span><span
+                                class="ja">紫式部日記絵巻</span></strong><span class="en">12th century emaki scroll</span><span
+                            class="ja">12世紀 · 絵巻物</span></div>
+                </div>
+            </div>
+            <div class="gcell" onclick="openLb(this)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Genji_emaki_Kashiwagi.JPG/960px-Genji_emaki_Kashiwagi.JPG"
+                    alt="Genji Kashiwagi" data-cap="Genji Emaki — Kashiwagi Chapter · 源氏物語絵巻 柏木"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <div class="goverlay">
+                    <div class="gcaption"><strong><span class="en">Genji Emaki — Kashiwagi</span><span class="ja">源氏物語絵巻
+                                柏木</span></strong><span class="en">Court scene, 12th century</span><span
+                            class="ja">宮廷の場面 · 12世紀</span></div>
+                </div>
+            </div>
+            <div class="gcell" onclick="openLb(this)">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Kyoto_Eikan-do_Zenrin-ji_Tempelgeb%C3%A4ude_15.jpg/960px-Kyoto_Eikan-do_Zenrin-ji_Tempelgeb%C3%A4ude_15.jpg"
+                    alt="Eikando" data-cap="Eikan-dō Temple, Kyoto — Autumn · 永観堂禅林寺の紅葉"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <div class="goverlay">
+                    <div class="gcaption"><strong><span class="en">Eikan-dō, Kyoto</span><span
+                                class="ja">永観堂、京都</span></strong><span class="en">Autumn beauty — mono no
+                            aware</span><span class="ja">秋の美 · 物の哀れ</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lb"><button id="lb-x" onclick="closeLb()">✕</button><img id="lb-img" src="" alt="">
+        <p id="lb-cap"></p>
+    </div>
+
+    <!-- ═══ CULTURE TABS ═══ -->
+    <section id="culture">
+        <div class="si">
+            <p class="slbl"><span class="en">Beautiful Japan</span><span class="ja">美しい日本</span></p>
+            <h2 class="stitle"><span class="en">Heian Culture &amp; Its Living Legacy</span><span
+                    class="ja">平安の文化と現代に生きる遺産</span></h2>
+            <p class="sjp">文学 · 絵画 · 美学 · 装束 · 音楽 · 建築</p>
+            <span class="orn"></span>
+            <div class="ctabs">
+                <button class="ctab on" onclick="showTab('lit',this)"><span class="en">Literature</span><span
+                        class="ja">文学</span></button>
+                <button class="ctab" onclick="showTab('art',this)"><span class="en">Visual Arts</span><span
+                        class="ja">視覚芸術</span></button>
+                <button class="ctab" onclick="showTab('phil',this)"><span class="en">Philosophy</span><span
+                        class="ja">美学</span></button>
+                <button class="ctab" onclick="showTab('fashion',this)"><span class="en">Fashion</span><span
+                        class="ja">装束</span></button>
+                <button class="ctab" onclick="showTab('music',this)"><span class="en">Music</span><span
+                        class="ja">音楽</span></button>
+                <button class="ctab" onclick="showTab('arch',this)"><span class="en">Architecture</span><span
+                        class="ja">建築</span></button>
+            </div>
+            <div class="cpanel on" id="ct-lit">
+                <div><img class="cpanel-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Murasaki_shikibu_diary.JPG/960px-Murasaki_shikibu_diary.JPG"
+                        alt="Murasaki" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                </div>
+                <div>
+                    <div class="cpanel-tag"><span class="en">Literature</span><span class="ja">文学</span></div>
+                    <div class="cpanel-ttl"><span class="en">The World's First Novel</span><span
+                            class="ja">世界初の長編小説</span></div>
+                    <div class="cpanel-jp">源氏物語 · 枕草子 · 古今和歌集</div>
+                    <p class="cpanel-txt"><span class="en">The Heian period produced literary masterpieces that rival
+                            anything in world literature. Lady Murasaki Shikibu's The Tale of Genji (c.1010) — 54
+                            chapters of courtly romance, political intrigue, and extraordinary psychological depth — is
+                            regarded as the world's first novel. Sei Shōnagon's witty Pillow Book captures court life
+                            with precision and humour. The Kokin Wakashū (905 CE), Japan's first imperial poetry
+                            anthology, collected 1,111 waka poems and set the gold standard for Japanese verse.
+                            Hiragana, developed primarily by court women, unlocked a new expressive world — poetry,
+                            diaries, and prose that continue to be celebrated globally.</span><span
+                            class="ja">平安時代は世界文学に比肩する傑作を生み出しました。紫式部の『源氏物語』（1010年頃）は宮廷の恋愛・政治・心理を54帖にわたって描く世界初の長編小説。清少納言の『枕草子』は宮廷生活を精密かつユーモラスに描写します。905年の『古今和歌集』は1,111首を収め後世の規範となりました。</span>
+                    </p>
+                    <div class="cpanel-fact"><span class="en">Three court ladies — Murasaki Shikibu, Sei Shōnagon, and
+                            "the mother of Fujiwara Michitsuna" — produced literary works that remain masterpieces of
+                            world literature, all written in the hiragana script they pioneered.</span><span
+                            class="ja">紫式部・清少納言・藤原道綱母という三人の宮廷女性が、彼女たちが切り開いた平仮名で世界文学の傑作を生み出しました。</span></div>
+                </div>
+            </div>
+            <div class="cpanel" id="ct-art">
+                <div><img class="cpanel-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Ch5_wakamurasaki.jpg" alt="Yamato-e"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                </div>
+                <div>
+                    <div class="cpanel-tag"><span class="en">Visual Arts</span><span class="ja">視覚芸術</span></div>
+                    <div class="cpanel-ttl"><span class="en">Yamato-e Painting</span><span class="ja">大和絵</span></div>
+                    <div class="cpanel-jp">大和絵 · 絵巻物 · 曼荼羅</div>
+                    <p class="cpanel-txt"><span class="en">Free from Chinese conventions after the 9th century, Japanese
+                            painters developed yamato-e — distinguished by vivid mineral pigments, flowing aerial
+                            compositions, and themes from Japanese literature, court life, and the four seasons. The
+                            Genji Monogatari Emaki (c.1120) is the supreme example: illustrated handscrolls among
+                            Japan's greatest National Treasures. Buddhist art equally flourished, with elaborate
+                            mandalas, gilded sculptures, and Raigo paintings of Amida Buddha descending to receive the
+                            faithful.</span><span
+                            class="ja">9世紀以降に発展した大和絵は、鮮やかな岩絵具・俯瞰構図・日本の文学と四季を主題とします。源氏物語絵巻はその最高傑作として国宝に指定されています。仏教美術では精緻な曼荼羅・金箔仏像・来迎図も盛んに制作されました。</span>
+                    </p>
+                    <div class="cpanel-fact"><span class="en">Yamato-e set the visual template for ALL subsequent
+                            Japanese painting — from ink wash (sumi-e) to woodblock prints (ukiyo-e) and modern manga,
+                            700+ years later.</span><span
+                            class="ja">大和絵はその後の日本絵画すべての原型となりました。水墨画・浮世絵・そして現代の漫画にも700年以上後にその影響が息づいています。</span></div>
+                </div>
+            </div>
+            <div class="cpanel" id="ct-phil">
+                <div><img class="cpanel-img"
+                        src="https://images.squarespace-cdn.com/content/v1/53c631e4e4b0c4d68989cbef/1462307365838-X981O3CJWDVML2G1ZJ8U/_DSC0058.jpg?format=2500w"
+                        alt="Mono no aware"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                </div>
+                <div>
+                    <div class="cpanel-tag"><span class="en">Aesthetic Philosophy</span><span class="ja">美の哲学</span>
+                    </div>
+                    <div class="cpanel-ttl"><span class="en">Mono no Aware</span><span class="ja">物の哀れ</span></div>
+                    <div class="cpanel-jp">物の哀れ · 侘び · 幽玄 · 間</div>
+                    <p class="cpanel-txt"><span class="en">The most profound gift of the Heian period to world culture
+                            is mono no aware (物の哀れ) — a poignant, bittersweet sensitivity to the impermanence of all
+                            beautiful things. The fleeting bloom of cherry blossoms (sakura) is its perfect emblem.
+                            Coined by 18th-century scholar Motoori Norinaga to describe the emotional core of The Tale
+                            of Genji, mono no aware remains the defining lens through which Japanese people experience
+                            beauty, nature, love, and loss. Related concepts — wabi (beauty in transience), yūgen
+                            (mysterious grace), and ma (the power of negative space) — all trace their roots to Heian
+                            aesthetic sensibility.</span><span
+                            class="ja">平安時代が世界文化に与えた最も深い贈り物は「物の哀れ」です。美しいものの無常に対する甘く切ない感受性を指します。桜の花がその象徴。18世紀の本居宣長が源氏物語の核心として命名したこの概念は、今も日本人が美・自然・恋愛・喪失を感じる根本的な視点です。「侘び」「幽玄」「間」もすべて平安の美意識に根ざしています。</span>
+                    </p>
+                    <div class="cpanel-fact"><span class="en">Hanami (cherry-blossom viewing) and momijigari (maple-leaf
+                            viewing) as cultural practices both originate in Heian court tradition and remain central to
+                            Japanese life today.</span><span
+                            class="ja">花見（桜）と紅葉狩り（もみじ）という文化的慣習はともに平安宮廷に起源を持ち、現代の日本生活にも中心的な位置を占めています。</span></div>
+                </div>
+            </div>
+            <div class="cpanel" id="ct-fashion">
+                <div>
+                    <div><img class="cpanel-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Kimono_%2833632893%29.jpeg/960px-Kimono_%2833632893%29.jpeg"
+                            alt="Mono no aware"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    </div>
+                </div>
+                <div>
+                    <div class="cpanel-tag"><span class="en">Court Fashion</span><span class="ja">宮廷装束</span></div>
+                    <div class="cpanel-ttl"><span class="en">Jūni-hitoe &amp; the Kimono</span><span
+                            class="ja">十二単と着物</span></div>
+                    <div class="cpanel-jp">十二単 · 束帯 · 襲の色目</div>
+                    <p class="cpanel-txt"><span class="en">Heian court fashion was itself a fine art. Noblewomen wore
+                            the jūni-hitoe (十二単) — a spectacular twelve-layer ceremonial robe weighing up to 20kg. The
+                            art of kasane no irome — judging the harmony of overlapping colours at hems and sleeves —
+                            was as closely observed as one's poetry. Seasons dictated colour palettes: cherry-blossom
+                            pink in spring, green and white in summer, russet and gold in autumn. Men wore the formal
+                            sokutai robe with lacquered eboshi caps. Both men and women wore uncut black hair as the
+                            supreme mark of beauty and status.</span><span
+                            class="ja">平安宮廷のファッションはそれ自体が芸術でした。十二単は12枚の衣を重ねた礼服で重さ約20kg。袖口・裾の重ね色の調和（襲の色目）は和歌と並ぶ教養でした。季節ごとの色彩が定まり、春は桜色、夏は緑と白、秋は赤と金。男性は束帯に烏帽子を着用。長い黒髪が美と身分の象徴でした。</span>
+                    </p>
+                    <div class="cpanel-fact"><span class="en">The modern kimono evolved directly from Heian court robes.
+                            The word "kimono" (着物, "thing to wear") came into common use during this era and has been
+                            Japan's iconic garment ever since.</span><span
+                            class="ja">現代の着物は平安宮廷装束から直接発展しました。「着物」という言葉もこの時代に一般化し、日本の象徴的な衣装として今に至っています。</span></div>
+                </div>
+            </div>
+            <div class="cpanel" id="ct-music">
+                <div>
+                    <div><img class="cpanel-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/6/6c/%E8%88%9E%E6%A5%BD%EF%BC%88%E4%BA%AC%E9%83%BD%E3%83%BB%E5%85%88%E6%96%97%E7%94%BA%E3%81%AB%E3%81%A6%EF%BC%89.jpg"
+                            alt="Mono no aware"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    </div>
+                </div>
+                <div>
+                    <div class="cpanel-tag"><span class="en">Court Music</span><span class="ja">宮廷音楽</span></div>
+                    <div class="cpanel-ttl"><span class="en">Gagaku — Ancient Court Music</span><span
+                            class="ja">雅楽</span></div>
+                    <div class="cpanel-jp">雅楽 · 琵琶 · 琴 · 笙 · 篳篥</div>
+                    <p class="cpanel-txt"><span class="en">Gagaku (雅楽, "elegant music") was the official music of the
+                            Heian imperial court and is today the world's oldest continuously performed orchestral
+                            music. Blending Chinese, Korean, and native Japanese traditions, it was performed at
+                            imperial banquets, religious ceremonies, and seasonal celebrations. Instruments included the
+                            shō (mouth organ), biwa (lute), koto (zither), and hichiriki (double-reed flute). Mastery of
+                            at least one instrument was expected of any courtier of refinement. Music was not mere
+                            entertainment — it was believed to align the court with the harmony of the
+                            cosmos.</span><span
+                            class="ja">雅楽は平安宮廷の公式音楽であり、現在も世界最古の宮廷音楽として演奏されています。中国・朝鮮・日本の伝統を融合させ、宮中の宴・宗教行事・節会で演奏されました。楽器には笙・琵琶・琴・篳篥などがあります。音楽は娯楽を超えた宇宙的な力として朝廷の調和を体現するものとされました。</span>
+                    </p>
+                    <div class="cpanel-fact"><span class="en">Gagaku is still performed at the Japanese Imperial Palace
+                            and major Shinto shrines today. UNESCO recognised it as part of Japan's intangible cultural
+                            heritage in 2009.</span><span
+                            class="ja">雅楽は今も皇居や主要な神社で演奏されており、2009年にユネスコの無形文化遺産に登録されています。</span></div>
+                </div>
+            </div>
+            <div class="cpanel" id="ct-arch">
+                <div><img class="cpanel-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/2/27/Byodo-in_Uji03bs2640.jpg"
+                        alt="Byodo-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                </div>
+                <div>
+                    <div class="cpanel-tag"><span class="en">Architecture</span><span class="ja">建築</span></div>
+                    <div class="cpanel-ttl"><span class="en">Shinden-zukuri &amp; Temples</span><span
+                            class="ja">寝殿造と寺院建築</span></div>
+                    <div class="cpanel-jp">寝殿造 · 鳳凰堂 · 庭園</div>
+                    <p class="cpanel-txt"><span class="en">Heian aristocratic estates used the shinden-zukuri style: a
+                            central hall (shinden) connected by covered corridors to subsidiary wings, surrounded by
+                            landscaped gardens with ponds, stone bridges, and pine islands. This dissolved the boundary
+                            between interior and nature. The supreme surviving example of Heian Buddhist architecture is
+                            the Byōdō-in Phoenix Hall (1052 CE) at Uji — a vision of Amida's Pure Land paradise built
+                            over a reflecting pond, housing Jōchō's golden Amida statue.</span><span
+                            class="ja">平安貴族の邸宅は寝殿造と呼ばれる様式で建てられました。寝殿を渡廊下で副舎と結び、池・石橋・島を配した庭園が内と外の境界を溶かします。現存する最高傑作は1052年建立の平等院鳳凰堂（宇治）。浄土の理想像として池の畔に建ち、定朝作の阿弥陀如来を内部に安置しています。</span>
+                    </p>
+                    <div class="cpanel-fact"><span class="en">The Phoenix Hall is shown on every ¥10 coin — making it
+                            the most widely reproduced image of Heian architecture in existence, seen by hundreds of
+                            millions of people daily.</span><span
+                            class="ja">鳳凰堂は10円硬貨に描かれており、現存するなかで最も広く複製された平安建築のイメージとして毎日数億人の目に触れています。</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ LEGACY ═══ -->
+    <section id="legacy">
+        <div class="si">
+            <p class="slbl"><span class="en">Lasting Impact</span><span class="ja">永続する影響</span></p>
+            <h2 class="stitle"><span class="en">What the Heian Period Gave the World</span><span
+                    class="ja">平安時代が世界に与えたもの</span></h2>
+            <p class="sjp">現代日本のすべては平安にある</p>
+            <span class="orn"></span>
+            <div class="leg-grid reveal">
+                <div class="lcard"><span class="lnum">01</span>
+                    <div class="lttl"><span class="en">The Japanese Writing Systems</span><span
+                            class="ja">日本語の文字体系</span></div>
+                    <p class="ltxt"><span class="en">Hiragana and Katakana, created in the Heian period, remain the
+                            fundamental scripts of the Japanese language used by 125 million people every
+                            day.</span><span class="ja">平安時代に生まれた平仮名と片仮名は、今も1億2500万人が毎日使う日本語の基礎文字体系です。</span></p>
+                </div>
+                <div class="lcard"><span class="lnum">02</span>
+                    <div class="lttl"><span class="en">The World's First Novel</span><span class="ja">世界初の長編小説</span>
+                    </div>
+                    <p class="ltxt"><span class="en">The Tale of Genji is studied in universities worldwide and has
+                            inspired film, opera, manga, and art for over a thousand years — pioneering the novel form
+                            centuries before Europe.</span><span
+                            class="ja">『源氏物語』は世界の大学で研究され、千年以上にわたり映画・オペラ・漫画・芸術に影響を与え続けています。</span></p>
+                </div>
+                <div class="lcard"><span class="lnum">03</span>
+                    <div class="lttl"><span class="en">Mono no Aware</span><span class="ja">物の哀れ</span></div>
+                    <p class="ltxt"><span class="en">This Heian aesthetic philosophy underlies hanami, Japanese cinema,
+                            minimalist design, and the wabi-sabi concept that has influenced global art and architecture
+                            worldwide.</span><span class="ja">この美学哲学は花見・日本映画・ミニマルデザイン・わびさびを通じて世界の芸術と建築に影響を与えています。</span>
+                    </p>
+                </div>
+                <div class="lcard"><span class="lnum">04</span>
+                    <div class="lttl"><span class="en">The Kimono</span><span class="ja">着物</span></div>
+                    <p class="ltxt"><span class="en">Today's kimono evolved directly from Heian court robes. The layered
+                            colour harmonies and the art of wearing remain living traditions at festivals, weddings, and
+                            tea ceremonies.</span><span
+                            class="ja">現代の着物は平安宮廷装束から発展しました。重ね色と着装の技法は祭り・婚礼・茶道で今も生きた伝統です。</span></p>
+                </div>
+                <div class="lcard"><span class="lnum">05</span>
+                    <div class="lttl"><span class="en">Japanese Painting &amp; Manga</span><span
+                            class="ja">日本絵画と漫画</span></div>
+                    <p class="ltxt"><span class="en">Yamato-e's vivid colours, flowing lines, and storytelling panels
+                            set the visual template for ink-wash painting, byōbu screens, ukiyo-e prints, and modern
+                            anime and manga aesthetics.</span><span
+                            class="ja">大和絵の色彩・流れる線・物語描写は水墨画・屏風・浮世絵、そして現代のアニメ・漫画の原型となっています。</span></p>
+                </div>
+                <div class="lcard"><span class="lnum">06</span>
+                    <div class="lttl"><span class="en">Buddhist Architecture &amp; Gardens</span><span
+                            class="ja">仏教建築と庭園</span></div>
+                    <p class="ltxt"><span class="en">Heian temple design and garden aesthetics — the harmony of building
+                            and nature, water and rock, hidden depth — remain central to Japanese garden design and Zen
+                            practice worldwide.</span><span
+                            class="ja">建物と自然の調和・水と石・奥行きの美学という平安の庭園美意識は、世界の日本庭園設計と禅の実践に今も受け継がれています。</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="fk">平安時代</span>
+        <p class="ft"><span class="en">The Heian Period · 794–1185 CE · The Golden Age of Classical Japanese
+                Culture<br>Sources: Wikipedia · Encyclopædia Britannica · World History Encyclopedia · Japan
+                Experience</span><span class="ja">平安時代 · 794〜1185年 · 古典日本文化の黄金時代<br>出典：ウィキペディア · ブリタニカ百科事典 · 世界史百科事典 ·
+                Japan Experience</span></p>
+    </footer>
+
+    <!-- ═══ WAKA ORACLE ═══ -->
+    <div id="waka-btn" onclick="openOracle()" title="Read a daily Waka poem">
+        <span class="w-icon">📜</span>
+    </div>
+
+    <div id="waka-modal">
+        <div class="w-content">
+            <button class="w-close" onclick="closeOracle()">✕</button>
+            <div class="w-tag"><span class="en">Wisdom of the Court</span><span class="ja">宮廷の知恵</span></div>
+            <div class="w-poem-jp" id="w-jp"></div>
+            <div class="w-poem-en" id="w-en"></div>
+            <div class="w-author" id="w-author"></div>
+            <div class="w-stamp">💮</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
